@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS bank;
+USE bank;
+
+CREATE TABLE IF NOT EXISTS accounts (
+  id INT PRIMARY KEY,
+  balance DECIMAL(12,2) NOT NULL DEFAULT 0.00
+);
+
+INSERT INTO accounts (id, balance)
+VALUES (1, 0.00)
+ON DUPLICATE KEY UPDATE balance = balance;
